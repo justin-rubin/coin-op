@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+out/
+fixtures/home/.config/
+*.pyc
+.DS_Store

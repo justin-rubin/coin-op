@@ -1,0 +1,19 @@
+# /opt/retropie/configs/all/autostart.sh with COIN·OP as the frontend.
+#
+# RetroPie's default file is the single line "emulationstation #auto".
+# Comment it out and start the COIN·OP loop instead:
+
+#emulationstation #auto
+/opt/coinop/coinop-loop.sh
+
+# To revert to stock RetroPie:
+#   1. Delete the coinop-loop.sh line above.
+#   2. Remove the "#" in front of "emulationstation #auto".
+#   3. Reboot (sudo reboot).
+#
+# The loop falls back to EmulationStation on its own if the frontend binary is
+# missing or fails to start three times in a row, so a broken install still
+# boots to a usable menu.
+#
+# Note: RetroPie-Setup's "Autostart" configuration menu rewrites this file and
+# looks for the "#auto" tag. Using that menu will drop the COIN·OP line.

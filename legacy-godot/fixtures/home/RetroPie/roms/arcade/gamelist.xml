@@ -1,0 +1,207 @@
+<?xml version="1.0"?>
+<gameList>
+	<game id="1001" source="ScreenScraper.fr">
+		<path>./tmnt.zip</path>
+		<name>Teenage Mutant Ninja Turtles</name>
+		<desc>Four turtle brothers fight through the Foot Clan across New York to rescue April.</desc>
+		<image>./images/tmnt-image.png</image>
+		<marquee>./images/tmnt-marquee.png</marquee>
+		<video>./images/tmnt-video.mp4</video>
+		<rating>0.9</rating>
+		<releasedate>19890101T000000</releasedate>
+		<developer>Konami</developer>
+		<publisher>Konami</publisher>
+		<genre>Beat 'em up</genre>
+		<players>1-4</players>
+		<playcount>14</playcount>
+		<lastplayed>20261121T203000</lastplayed>
+		<favorite>true</favorite>
+	</game>
+	<game id="1002" source="ScreenScraper.fr">
+		<path>./simpsons.zip</path>
+		<name>The Simpsons</name>
+		<desc>Homer, Marge, Bart and Lisa chase Smithers across Springfield to get Maggie back.</desc>
+		<rating>0.8</rating>
+		<releasedate>19910101T000000</releasedate>
+		<developer>Konami</developer>
+		<publisher>Konami</publisher>
+		<genre>Beat 'em up</genre>
+		<players>1–4</players>
+		<playcount>9</playcount>
+		<lastplayed>20261118T190500</lastplayed>
+	</game>
+	<game>
+		<path>./ssriders.zip</path>
+		<name>Sunset Riders</name>
+		<desc>Four bounty hunters ride and shoot their way through a run of Old West outlaws.</desc>
+		<rating>0.8</rating>
+		<releasedate>19910101T000000</releasedate>
+		<developer>Konami</developer>
+		<genre>Run and gun</genre>
+		<players>1-4</players>
+		<playcount>6</playcount>
+		<lastplayed>20261115T171500</lastplayed>
+	</game>
+	<game>
+		<path>./xmen.zip</path>
+		<name>X-Men</name>
+		<desc>Six mutants storm Asteroid M to stop Magneto, four at a time on one cabinet.</desc>
+		<rating>0.8</rating>
+		<releasedate>19920101T000000</releasedate>
+		<developer>Konami</developer>
+		<genre>Beat 'em up</genre>
+		<players>1-4</players>
+		<playcount>4</playcount>
+	</game>
+	<game>
+		<path>./gauntlet.zip</path>
+		<name>Gauntlet</name>
+		<desc>A warrior, valkyrie, wizard and elf crawl a maze of dungeons while their food runs low.</desc>
+		<rating>0.7</rating>
+		<releasedate>19850101T000000</releasedate>
+		<developer>Atari Games</developer>
+		<publisher>Atari Games</publisher>
+		<genre>Maze / Action</genre>
+		<players>1-4</players>
+		<playcount>3</playcount>
+	</game>
+	<game>
+		<path>./captaven.zip</path>
+		<name>Captain America and the Avengers</name>
+		<desc>Cap, Iron Man, Hawkeye &amp; Vision team up to take down the Red Skull.</desc>
+		<rating>0.6</rating>
+		<releasedate>19910101T000000</releasedate>
+		<developer>Data East</developer>
+		<genre>Beat 'em up</genre>
+		<players>1-4</players>
+	</game>
+	<game>
+		<path>./knights.zip</path>
+		<name>Knights of the Round</name>
+		<desc>Arthur, Lancelot and Perceval cut through armies on the way to the Holy Grail.</desc>
+		<rating>0.7</rating>
+		<releasedate>19910101T000000</releasedate>
+		<developer>Capcom</developer>
+		<genre>Beat 'em up</genre>
+		<players>1-3</players>
+		<playcount>2</playcount>
+	</game>
+	<game>
+		<path>./dino.zip</path>
+		<name>Cadillacs and Dinosaurs</name>
+		<desc>Jack, Hannah, Mustapha and Mess defend the dinosaurs from poachers in a post-collapse world.</desc>
+		<rating>0.8</rating>
+		<releasedate>19930101T000000</releasedate>
+		<developer>Capcom</developer>
+		<genre>Beat 'em up</genre>
+		<players>1-3</players>
+		<playcount>1</playcount>
+	</game>
+	<game>
+		<path>./rampage.zip</path>
+		<name>Rampage</name>
+		<desc>Three giant monsters climb and smash city skyscrapers while dodging the army.</desc>
+		<rating>0.6</rating>
+		<releasedate>19860101T000000</releasedate>
+		<developer>Bally Midway</developer>
+		<genre>Action</genre>
+		<players>1-3</players>
+	</game>
+	<game>
+		<path>./ffight.zip</path>
+		<name>Final Fight</name>
+		<desc>The mayor of Metro City and two friends take on the Mad Gear gang to rescue his daughter.</desc>
+		<rating>0.9</rating>
+		<releasedate>19891215T000000</releasedate>
+		<developer>Capcom</developer>
+		<genre>Beat 'em up</genre>
+		<players>1-2</players>
+		<playcount>7</playcount>
+		<lastplayed>20261110T120000</lastplayed>
+		<favorite>true</favorite>
+	</game>
+	<game>
+		<path>./ddragon.zip</path>
+		<name>Double Dragon</name>
+		<desc>Twin martial artists Billy and Jimmy brawl through the city to free Marian.</desc>
+		<rating>0.7</rating>
+		<releasedate>19870101T000000</releasedate>
+		<developer>Technos Japan</developer>
+		<publisher>Taito</publisher>
+		<genre>Beat 'em up</genre>
+		<players>1-2</players>
+	</game>
+	<game>
+		<path>./mslug.zip</path>
+		<name>Metal Slug</name>
+		<desc>Two soldiers blast through a hand-drawn war zone in and out of a tiny tank.</desc>
+		<rating>0.9</rating>
+		<releasedate>19960101T000000</releasedate>
+		<developer>Nazca</developer>
+		<publisher>SNK</publisher>
+		<genre>Run and gun</genre>
+		<players>1-2</players>
+		<playcount>2</playcount>
+	</game>
+	<game>
+		<path>~/RetroPie/roms/arcade/sf2.zip</path>
+		<name>Street Fighter II</name>
+		<desc>Eight world warriors trade special moves in head-to-head one-on-one bouts.</desc>
+		<rating>0.9</rating>
+		<releasedate>19910101T000000</releasedate>
+		<developer>Capcom</developer>
+		<genre>Fighting</genre>
+		<players>1-2</players>
+		<playcount>5</playcount>
+		<lastplayed>20261102T210000</lastplayed>
+	</game>
+	<game>
+		<path>./galaga.zip</path>
+		<name>Galaga</name>
+		<desc>A lone fighter holds off swooping waves of insect-like alien formations.</desc>
+		<rating>0.8</rating>
+		<releasedate>19810101T000000</releasedate>
+		<developer></developer>
+		<publisher>Namco</publisher>
+		<genre>Shooter</genre>
+		<players>1</players>
+		<playcount>11</playcount>
+		<lastplayed>20261120T080000</lastplayed>
+	</game>
+	<game>
+		<path>./mspacman.zip</path>
+		<name>Ms. Pac-Man</name>
+		<desc>Ms. Pac-Man clears four new mazes of dots while four ghosts give chase.</desc>
+		<rating>0.8</rating>
+		<releasedate>19820101T000000</releasedate>
+		<developer>Midway</developer>
+		<genre>Maze</genre>
+		<players></players>
+		<playcount>8</playcount>
+		<lastplayed>20261119T183000</lastplayed>
+		<favorite>true</favorite>
+	</game>
+	<game>
+		<path>./digdug.zip</path>
+		<name>Dig Dug</name>
+		<desc>Tunnel underground and pump up the Pookas and Fygars before they catch you.</desc>
+		<rating>0.7</rating>
+		<releasedate>19820101T000000</releasedate>
+		<developer>Namco</developer>
+		<genre>Maze</genre>
+	</game>
+	<!-- Duplicate entry: the first one above wins. -->
+	<game>
+		<path>./digdug.zip</path>
+		<name>Dig Dug (duplicate)</name>
+	</game>
+	<!-- Entry whose ROM is not on disk: dropped. -->
+	<game>
+		<path>./missing.zip</path>
+		<name>Missing Game</name>
+	</game>
+	<folder>
+		<path>./images</path>
+		<name>images</name>
+	</folder>
+</gameList>

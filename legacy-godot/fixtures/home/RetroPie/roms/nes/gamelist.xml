@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<gameList>
+	<game>
+		<path>./contra.nes</path>
+		<name>Contra</name>
+		<desc>Two commandos run and gun through an alien-infested jungle base.</desc>
+		<releasedate>19880209T000000</releasedate>
+		<developer>Konami</developer>
+		<genre>Run and gun</genre>
+		<players>1-2</players>
+	</game>
+	<game>
+		<path>./smb.nes</path>
+		<name>Super Mario Bros.</name>
+		<desc>A plumber crosses the Mushroom Kingdom to save the princess from Bowser.</desc>
+		<releasedate>19850913T000000</releasedate>
+		<publisher>Nintendo</publisher>
+		<genre>Platform</genre>
+		<players>1-2 alternating</players>
+		<playcount>3</playcount>
+		<lastplayed>20261105T160000</lastplayed>
+	</game>
+</gameList>
