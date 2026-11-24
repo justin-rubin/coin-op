@@ -1,6 +1,31 @@
+<div align="center">
+
 # COIN·OP
 
+**A couch-and-cabinet game menu for RetroPie, built to run fast on a Raspberry Pi 3.**
+
+![Raspberry Pi 3](https://img.shields.io/badge/Raspberry%20Pi-3%20Model%20B-C51A4A?logo=raspberrypi&logoColor=white)
+![RetroPie](https://img.shields.io/badge/RetroPie-4.8-E8734A)
+![Raspbian](https://img.shields.io/badge/Raspbian-Buster%20(armhf)-A22846?logo=debian&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.7%2B-3776AB?logo=python&logoColor=white)
+![pygame](https://img.shields.io/badge/pygame-2.1.2%2B-6AA84F)
+![Display](https://img.shields.io/badge/display-1280%C3%97720-555555)
+![Players](https://img.shields.io/badge/players-1%E2%80%934-FFB547)
+![Tests](https://img.shields.io/badge/tests-81%20passing-2EA44F)
+
 ![COIN·OP running on the arcade cabinet](docs/images/hero.jpg)
+
+</div>
+
+| Requirement | Supported |
+|---|---|
+| Board | Raspberry Pi 3 Model B (tested on the cabinet). A 3 B+ or Pi 4 on the same RetroPie image should work but is untested. |
+| OS | RetroPie 4.8 image on Raspbian Buster (32-bit armhf). Jessie-era RetroPie 4.2 ships Python 3.4, which is too old. |
+| Python | 3.7 or newer (Buster's 3.7.3 on the Pi; checked with `vermin -t=3.7-`) |
+| pygame | 2.1.2 or newer (`pip install --user pygame` from piwheels on the Pi; `pygame-ce` works on a Mac) |
+| Video | SDL2 `RPI` driver (no KMS/DRM needed), fullscreen 1280×720 scaled to the TV |
+| Controllers | Anything EmulationStation has mapped: mappings are read from `es_input.cfg`, up to 4 players |
+| Emulators | Unchanged: games launch through RetroPie's `runcommand`, so every system RetroPie runs works |
 
 A cabinet-first replacement frontend for RetroPie, written in Python with pygame so it runs on a Raspberry Pi 3. It replaces only EmulationStation's menu. Emulators, controller mappings, hotkeys and RetroPie's `runcommand` stay as they are, and EmulationStation stays installed. `PLAN.md` has the design and module contracts; `docs/screenshots/` shows every screen rendered from the fixture library.
 
