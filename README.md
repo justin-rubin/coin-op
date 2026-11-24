@@ -6,10 +6,10 @@
 
 ![Raspberry Pi 3](https://img.shields.io/badge/Raspberry%20Pi-3%20Model%20B-C51A4A?logo=raspberrypi&logoColor=white)
 ![RetroPie](https://img.shields.io/badge/RetroPie-4.8-E8734A)
-![Raspbian](https://img.shields.io/badge/Raspbian-Buster%20(armhf)-A22846?logo=debian&logoColor=white)
+![Raspbian](https://img.shields.io/badge/Raspbian-Buster%2032--bit-A22846?logo=debian&logoColor=white&style=flat)
 ![Python](https://img.shields.io/badge/Python-3.7%2B-3776AB?logo=python&logoColor=white)
-![pygame](https://img.shields.io/badge/pygame-2.1.2%2B-6AA84F)
-![Display](https://img.shields.io/badge/display-1280%C3%97720-555555)
+![pygame](https://img.shields.io/badge/pygame-2.1.2%2B-6AA84F?style=flat)
+![Display](https://img.shields.io/badge/display-1280x720-555555?style=flat)
 ![Players](https://img.shields.io/badge/players-1%E2%80%934-FFB547)
 ![Tests](https://img.shields.io/badge/tests-81%20passing-2EA44F)
 
