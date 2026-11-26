@@ -11,7 +11,7 @@
 ![pygame](https://img.shields.io/badge/pygame-2.1.2%2B-6AA84F?style=flat)
 ![Display](https://img.shields.io/badge/display-1280x720-555555?style=flat)
 ![Players](https://img.shields.io/badge/players-1%E2%80%934-FFB547)
-![Tests](https://img.shields.io/badge/tests-81%20passing-2EA44F)
+![Tests](https://img.shields.io/badge/tests-82%20passing-2EA44F)
 
 ![COIN·OP running on the arcade cabinet](docs/images/hero.jpg)
 
@@ -29,7 +29,7 @@
 
 A cabinet-first replacement frontend for RetroPie, written in Python with pygame so it runs on a Raspberry Pi 3. It replaces only EmulationStation's menu. Emulators, controller mappings, hotkeys and RetroPie's `runcommand` stay as they are, and EmulationStation stays installed. `PLAN.md` has the design and module contracts; `docs/screenshots/` shows every screen rendered from the fixture library.
 
-Status: running on a Raspberry Pi 3 cabinet (RetroPie 4.8, Raspbian Buster, Python 3.7) as the boot frontend, at about 36 fps while scrolling. 81 tests pass and a scripted run through every screen passes.
+Status: running on a Raspberry Pi 3 cabinet (RetroPie 4.8, Raspbian Buster, Python 3.7) as the boot frontend, at about 36 fps while scrolling. 82 tests pass and a scripted run through every screen passes.
 
 ## Screens
 

@@ -20,7 +20,7 @@ log = logging.getLogger(__name__)
 
 MAX_ART_WIDTH = 640
 
-_tile_cache = theme.LRU(240)
+_tile_cache = theme.LRU(400)
 _art_cache = theme.LRU(160)   # (path, w, h) -> Surface or False
 _raw_cache = theme.LRU(24)    # path -> Surface (downscaled to MAX_ART_WIDTH) or False
 
@@ -184,6 +184,16 @@ def is_cached(game, w, h, focused=False, name_size=21, large=False,
 def warm(game, w, h, name_size=21, large=False) -> None:
     """Render a tile ahead of time (unfocused) so scrolling to it is smooth."""
     tile(game, w, h, False, name_size, large)
+
+
+def job(game, w, h, focused=False, name_size=21, large=False):
+    """A prewarm job (see Screen.first_view_jobs) for one tile."""
+    def run() -> bool:
+        if is_cached(game, w, h, focused, name_size, large):
+            return False
+        tile(game, w, h, focused, name_size, large)
+        return True
+    return run
 
 
 def clear() -> None:

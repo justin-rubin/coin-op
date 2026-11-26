@@ -37,6 +37,7 @@ class App(object):
         self._suppress_repeat = False
         self._last_clock = ""
         self._last_count = -1
+        self._prewarm = None  # first-view jobs for the other tabs; None = not built yet
         from coinop.ui.home import HomeScreen
         self.push(HomeScreen(self))
 
@@ -151,6 +152,7 @@ class App(object):
             log.exception("library reload failed")
             self.show_toast("Reload failed, see the log")
         tile.clear()
+        self._prewarm = None
         self.request_refresh()
         n = len(self.library.all_games())
         self.show_toast("Library reloaded: %d game%s" % (n, "" if n == 1 else "s"))
@@ -189,9 +191,15 @@ class App(object):
         if self.idle_ms >= IDLE_MS:
             self.idle_ms = 0.0
             self.open_attract()
+        t0 = time.perf_counter()
         for s in self._visible_screens():
             if s.update(dt_ms):
                 busy = True
+        # On an otherwise idle frame, render one tile another tab will need
+        # (decode + smoothscale is ~30-75 ms on a Pi 3; doing it at switch
+        # time made Q/E lag). Skipped if the screen just did its own warming.
+        if not busy and time.perf_counter() - t0 < 0.005 and self._prewarm_step():
+            busy = True
         if self.toast.update(dt_ms):
             busy = True
         if self.toast.animating():
@@ -205,6 +213,35 @@ class App(object):
         if busy:
             self.dirty = True
         return busy
+
+    def _prewarm_step(self) -> bool:
+        """Run prewarm jobs for the other tabs until one does real work. True
+        if one did (keep frames coming), False once everything is cached."""
+        if self._prewarm is None:
+            self._prewarm = self._build_prewarm()
+        while self._prewarm:
+            job = self._prewarm.pop(0)
+            try:
+                if job():
+                    return True
+            except Exception:  # noqa: BLE001 - warming is optional
+                log.exception("prewarm job failed")
+        return False
+
+    def _build_prewarm(self) -> list:
+        from coinop.ui.all_games import AllGamesScreen
+        from coinop.ui.home import HomeScreen
+        from coinop.ui.players import PlayersScreen
+        top = self.top()
+        out = []
+        for cls in (AllGamesScreen, PlayersScreen, HomeScreen):
+            if top is not None and getattr(top, "section", -1) == cls.section:
+                continue
+            try:
+                out.extend(cls(self).first_view_jobs())
+            except Exception:  # noqa: BLE001 - warming is optional
+                log.exception("prewarm %s failed", cls.__name__)
+        return out
 
     def _visible_screens(self) -> list:
         i = len(self.stack) - 1

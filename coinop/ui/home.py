@@ -235,7 +235,7 @@ class HomeScreen(Screen):
             busy = True
         if self.hero_fade.step(dt_ms):
             busy = True
-        if not busy:
+        if not busy and self.rows:
             self._warm_neighbors()
         return busy
 
@@ -268,6 +268,25 @@ class HomeScreen(Screen):
                     budget -= 1
                     if budget <= 0:
                         return
+
+    def first_view_jobs(self) -> list:
+        if not self.rows:
+            return []
+        out = []
+        g = self.current_game()
+        if g is not None:
+            out.append(tile.job(g, HERO_W, HERO_H, False, HERO_NAME, True))
+        view_h = theme.SCREEN_H - theme.FOOTER_H - ROWS_Y
+        top = -self.vscroll.target
+        for ri, r in enumerate(self.rows):
+            if r.y + ROW_TILE_Y > top + view_h or r.y + ROW_TILE_Y + TILE_H < top:
+                continue
+            x0 = -r.offset.target
+            first = max(0, int(x0 // TILE_STEP))
+            last = min(len(r.games) - 1, int((x0 + VIEW_RIGHT - VIEW_LEFT) // TILE_STEP))
+            for i in range(first, last + 1):
+                out.append(tile.job(r.games[i], TILE_W, TILE_H, ri == self.row and i == r.col, TILE_NAME))
+        return out
 
     def _neighbor_games(self) -> list:
         """Games that become the hero after one move from the current focus."""

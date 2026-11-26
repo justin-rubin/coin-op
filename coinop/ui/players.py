@@ -199,6 +199,18 @@ class PlayersScreen(Screen):
                 if budget <= 0:
                     return
 
+    def first_view_jobs(self) -> list:
+        out = []
+        for k in range(4):
+            # The seat cards are supersampled rounded shapes: ~75 ms each cold.
+            sel = (k + 1) == self.n
+            out.append(_card_job(k, self.counts[k], sel, sel and self.zone == 0))
+        first, last = self._row_range(0)
+        focus = self.index if self.zone == 1 else -1
+        for i in range(first * COLS, min(len(self.games), (last + 1) * COLS)):
+            out.append(tile.job(self.games[i], TILE_W, TILE_H, i == focus, TILE_NAME))
+        return out
+
     def draw(self, surface) -> None:
         surface.fill(theme.GROUND)
         header.draw(surface, self.app, 1)
@@ -247,6 +259,15 @@ class PlayersScreen(Screen):
 
 
 _cards = theme.LRU(32)
+
+
+def _card_job(k: int, count: int, selected: bool, focused: bool):
+    def run() -> bool:
+        if _cards.get((k, count, selected, focused)) is not None:
+            return False
+        _card(k, count, selected, focused)
+        return True
+    return run
 
 
 def _card(k: int, count: int, selected: bool, focused: bool) -> pygame.Surface:
