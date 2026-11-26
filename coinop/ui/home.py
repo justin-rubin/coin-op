@@ -108,10 +108,12 @@ class HomeScreen(Screen):
         ]
 
     def initial_focus_id(self, lib) -> str:
-        f = lib.featured()
+        f = lib.home_focus()
         return f.id if f is not None else ""
 
     def eyebrow(self, g) -> str:
+        if self.rows and self.rows[self.row].title == "Continue playing":
+            return "Continue playing"
         return "Full cabinet pick" if g.players_max >= 3 else "Featured"
 
     def _restore_focus(self, title: str, gid: str) -> None:

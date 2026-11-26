@@ -310,6 +310,15 @@ class Library:
             return group[0]
         return sorted(self._games, key=_most_played_key)[0]
 
+    def home_focus(self):
+        """The game Home opens on: the most recently played one (first in
+        Continue playing), else the featured pick. COIN·OP restarts after every
+        game on the Pi, so this is also where you land when you quit a game."""
+        recent = self.recently_played(limit=1)
+        if recent:
+            return recent[0]
+        return self.featured()
+
     def attract_queue(self) -> list:
         with_art = [g for g in self._games if g.image_path]
         without_art = [g for g in self._games if not g.image_path]

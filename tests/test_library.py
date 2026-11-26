@@ -426,3 +426,17 @@ def test_by_category_and_system_cover_every_game_once(lib):
     names = {s["name"]: s["fullname"] for s in lib.systems()}
     assert [t for t, _ in systems] == [names[s["name"]] for s in lib.systems()
                                        if any(g.system == s["name"] for g in lib.all_games())]
+
+
+def test_home_focus_is_last_played_then_featured(tmp_path):
+    lib = Library(FIXTURE_HOME, True, str(tmp_path / "s.json"))
+    assert lib.home_focus().id == lib.recently_played(1)[0].id
+    lib.record_play(lib.game_by_id("arcade/digdug.zip"))
+    assert lib.home_focus().id == "arcade/digdug.zip"
+    assert lib.featured().id == "arcade/tmnt.zip"  # featured pick is unchanged
+    reopened = Library(FIXTURE_HOME, True, str(tmp_path / "s.json"))
+    assert reopened.home_focus().id == "arcade/digdug.zip"  # survives the restart after a game
+    for g in lib.all_games():
+        g.lastplayed = 0
+    assert lib.home_focus().id == lib.featured().id
+    assert Library(str(tmp_path / "nothing"), True, "").home_focus() is None
